@@ -66,8 +66,8 @@ Every few minutes something happens near you: a mugging, a purse snatcher, a car
 With a gun out you can zip-tie someone (**L**) so they can't call 911, or grab them as a human shield (**G**) and
 the cops hold their fire. Hostages beg in their own voice. Somebody films it, and it trends.
 
-Cops only come after you if a witness reports you, so you can stop the call before it goes through. Surrender with
-**Y** and you get booked at Mission Row with a list of your charges.
+Turn on the witness system and cops only come after you if someone reports you, so you can stop the call before it goes
+through. Surrender with **Y** and you get booked at Mission Row with a list of your charges.
 
 ### On the road
 
@@ -100,16 +100,106 @@ and you limp, in the arm and your aim shakes, in the head and your vision blurs.
 | <img src="docs/media/injury.jpg" alt="Shot in the leg, limping"> | <img src="docs/media/trending.jpg" alt="You're trending on VibeLine"> | <img src="docs/media/crime.jpg" alt="Running toward a mugging"> |
 | Shot in the leg: you limp until you patch it up. | Do something wild in public and it shows up on VibeLine. | A mugging down the beach. Step in for cash and reputation. |
 
-### And the rest
+## Everything in the mod
 
-Friends text you and invite you to barbecues and house parties that are actually there. A city bus runs a real loop and
-you can ride the metro. Construction sites work during the day. Ambulances and fire trucks show up when someone's hurt.
-Crashes have consequences, hit-and-runs get reported, and your license collects points. You can carry bodies, break into
-cars and sell the loot to a fence.
+The clips above are the highlights. This is the whole list. Every control and setting is in
+**[FEATURES.md](FEATURES.md)**.
 
-There's also the classic trainer stuff (god mode, vehicles, weapons, teleports, time and weather) if you just want to mess around.
+### People
+- **Voice conversations with anyone.** Hold **N** and speak, or type with *Say Something*. They answer in a voice that
+  stays theirs, matched to their age.
+- **They act on what you say:** follow you, wait, sit on a real bench, get in your car, drive to your waypoint, dance,
+  hug, flee, fight, or call the cops. They can refuse.
+- **Instant reactions.** Walk up, honk, aim, or nearly run someone over and they react on the spot. People who see it
+  happen to someone else turn and react too, and remember it.
+- **Memory and rumours.** People recognise you for about 45 minutes. Gossip stays in the neighbourhood, and only the big
+  stuff goes citywide.
+- **Overheard conversations.** Two strangers standing together talk about their own lives, 4 to 7 lines in two voices.
+- **People in stopped cars.** A driver stopped next to you rolls the window down. They might talk, stare, drive off, or
+  get out and fight.
+- **City drama** happens without you: road rage in real traffic, couples arguing, a drunk stumbling home, cops
+  detaining someone.
+- **The city keeps a schedule.** Joggers at sunrise, office workers in the morning rush, crowds outside the clubs at
+  night, empty streets late. When it pours, people run for cover.
 
-The full list, with every control and setting, is in **[FEATURES.md](FEATURES.md)**.
+### Dating and relationships
+- **Dating.** Six hidden personalities and an interest meter from 0 to 100. Talk, compliment, tell jokes, buy her a
+  rose, show off your cash, make it rain.
+- **Dates and stunts.** Seven trips (Diamond dinner, Vespucci tacos, Observatory sunset, Bahama Mamas, a Chiliad hike,
+  Rockford shopping, the pier), plus dancing, a serenade, a selfie, skydiving from 900 m, her jealous ex Chad, and
+  proposing on the spot.
+- **Spark**, a dating app on your phone. Swipe on real women nearby. Match, and she texts you where she's waiting.
+- **Your girlfriend** remembers your conversations between sessions. She has a mood, hunger and tiredness, gets jealous,
+  drives for you, and has her own place. Take her on dates (a helicopter tour over the city, if you're feeling rich) or do
+  crime together: she covers the clerk while you rob a store, then takes the wheel for the getaway.
+- **Her birthday.** A reminder the day before and a hint that morning. Throw her a surprise party, or forget and live
+  with it.
+- **Breaking up** gently, honestly or coldly, face to face with a cinematic camera. Her texts, friends checking in and
+  VibeLine posts follow.
+
+### Your phone
+- **VibeLine:** your friends' feed, Trending clips of things *you* did, people nearby with profiles, friend requests.
+- **Friends with routines.** Each friend has a home, a job and a hangout, and they're physically there on schedule.
+  Text them, call them, ask where they are, meet up. They ask for rides and pay you for it.
+- **BBQs and house parties** that friends invite you to, and that are really there: grill, cooler, music, guests.
+- **The iFruit phone** (with the companion): a full phone over the game with Face ID, notifications, Messages, Eyefind
+  (the real web inside the phone), Music, Maps, Weazel News, the Fleeca bank, Car, Transit and Cab.
+
+### Police and crime
+- **Witnesses** (optional). No stars unless someone reports you, so you can stop the 911 call. Masks, changing clothes
+  and swapping cars help.
+- **Be on the lookout.** After a call goes through, dispatch broadcasts your description for 20 minutes.
+- **Street crime** every few minutes: muggings, purse snatchers, carjackings, fights, passing police chases.
+- **Traffic stops.** The cop walks to your window and the AI decides: a warning, a ticket or an arrest.
+- **Surrender** with **Y**: cuffed, booked at Mission Row, held and fined, with a booking report.
+- **Zip-ties and human shields.** A zip-tied witness can't call it in, and cops hold their fire on a hostage.
+- **Carry and drag bodies** over your shoulder or by the arms, into a car if you like.
+- **Car break-ins and the fence.** Search parked cars for loot, call a fence, and sell to him from his van. Every car keeps
+  its own trunk for your guns.
+
+### Cars and driving
+- **A real car.** Digital dashboard, ignition, fuel and refuelling at the pump, mileage and servicing, tyre wear and
+  blowouts, overheating, car washes.
+- **Real driving.** Turn signals, hazards, cruise control, parking sensors, brake lights, the seatbelt, airbags in a hard
+  crash, wet roads, drunk driving, and micro-sleeps when you're exhausted.
+- **Your car is yours.** It's saved where you parked it, with a lock, a key fob and *Find My Car*. Leave it in a lane and
+  you get a parking ticket, then the impound lot.
+- **Premium Deluxe Motorsport.** Browse on a turntable, take a test drive, buy new or certified pre-owned. Mors Mutual
+  delivers a replacement when an insured car gets wrecked. Park cars in your safehouse garage.
+- **Tow trucks.** A real truck comes, hooks your car and hauls it to LS Customs.
+- **Consequences.** Hit someone and they get out calm, angry or ready to fight. Drive off and it's a hit-and-run. Honk
+  and drivers honk back. There are wrecks up ahead, speed cameras, plate checks, and license points that can get you
+  suspended.
+- **Getting around without a car.** Taxis (**U**), a city bus running a real loop, the metro, riding on top of freight
+  trains, and hitchhikers on country roads who pay for gas.
+- **Leonida Radio.** Your own music in any car, plus **M** to search for any song and play it seconds later.
+
+### Your body
+- **Needs.** Food and energy that drain, and fitness that grows at the gym and raises your real stats.
+- **Places.** Shop at 24/7s, eat from your bag anywhere, buy hot dogs and burgers at stands, drink at bars until you're
+  wobbly, work out at Muscle Sands, sleep at a safehouse or at her place.
+- **Injuries.** No health regeneration. The leg makes you limp, the arm shakes your aim, the head blurs your vision.
+  Crashes and falls hurt. First aid with **B**, or a hospital and a bill.
+- **The action wheel** (**I**): snacks, gestures, emotes, work, fitness, car controls, and commands for your girlfriend
+  and your dog. Time slows while it's open.
+- **Your dog.** Adopt a stray or pet someone else's. Yours follows you, rides along, sits, fetches, and attacks what you
+  aim at if you want it to.
+
+### The world
+- **Regional weather.** Los Santos, Blaine County and the north each have their own sky, with storms and rare
+  hurricanes. Weazel Weather posts warnings.
+- **Emergency services.** Ambulances with paramedics who treat the hurt, fire trucks that put out fires, and tow trucks
+  that clear wrecks.
+- **Construction sites** that work during the day: bulldozers, forklifts, mixers, and crews drilling and welding.
+- **Leonida Live**, a live social feed of what's happening around the city.
+- **The chaos director** (off by default): set how much the world throws at you.
+- **Day length** from normal up to real time, extended draw distance, film looks, a minimal HUD, holidays, and fireworks
+  at New Year and on the 4th of July.
+
+### The classic trainer
+God mode, vehicles (400+ to spawn, Los Santos Customs), weapons, money, teleports, time and weather, a wardrobe for you
+and your girlfriend, photo mode with poses, powers (telekinesis, flight, shockwaves, lightning), rewinding time, and
+taking over anyone's body.
 
 ## Installing
 
