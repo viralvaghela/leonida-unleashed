@@ -358,5 +358,39 @@ Built on [ScriptHookV](http://www.dev-c.com/gtav/scripthookv/) by Alexander Blad
 [faster-whisper](https://github.com/SYSTRAN/faster-whisper), icons by [Lucide](https://lucide.dev) (ISC), interface font
 [Inter](https://rsms.me/inter/) (OFL). Licenses for bundled assets are in `GTAV_StoryTrainer/assets/licenses`.
 
-Grand Theft Auto V is a trademark of Take-Two Interactive. This is an unofficial fan mod, not affiliated with or
-endorsed by Rockstar Games or Take-Two.
+## Legal
+
+- **Unofficial fan mod.** Leonida Unleashed is not affiliated with, endorsed or sponsored by Rockstar Games or Take-Two
+  Interactive. Grand Theft Auto, GTA V and the in-game names, brands and places it refers to (Los Santos, iFruit, Weazel
+  News, Fleeca, Premium Deluxe Motorsport and others) belong to their owners and are mentioned only to describe what the
+  mod does inside the game.
+- **No game files.** This repository contains no Rockstar code or assets and does not include ScriptHookV. You need your
+  own legally purchased copy of GTA V Enhanced. The clips and screenshots are from the author's own gameplay.
+- **Single-player only.** Mods are not allowed in GTA Online and using them there can get your account banned. The mod
+  refuses to open online, but remove it before you play online anyway. Using any mod is at your own risk.
+- **Free and non-commercial.** The mod is free. Please don't sell it or bundle it into paid products.
+- **AI-generated content.** What people say in the game is generated live by an AI model (a cloud provider you choose,
+  or a local one). It is not written or reviewed by the author and can be inaccurate, rude or inappropriate. All
+  characters and conversations are fictional. You are responsible for following your AI provider's terms of use and for
+  any costs they charge.
+- **Your data.** Your microphone is transcribed on your own PC. The text of your conversations is sent to the AI provider
+  you picked and is handled under their privacy policy (with Ollama nothing leaves your PC). API keys are stored in plain
+  text in `companion/ai_settings.json`; keep that file private.
+- **Music.** No music ships with the mod. The in-car song search uses yt-dlp to fetch audio from YouTube, which may be
+  against YouTube's terms or copyright law where you live. Only download or add music you have the right to use.
+- **No warranty.** The mod is provided "as is", without warranty of any kind. The author is not liable for any damage,
+  lost saves, bans or other problems that come from using it. Back up your saves.
+- **Rights holders:** if you believe something here infringes your rights, open an issue and it will be dealt with quickly.
+
+### Third-party software
+
+| Component | License | Included? |
+|---|---|---|
+| [ScriptHookV](http://www.dev-c.com/gtav/scripthookv/) | its own license | No, download it yourself |
+| [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M) voice model | Apache 2.0 | No, `setup.sh` downloads it |
+| [kokoro-onnx](https://github.com/thewh1teagle/kokoro-onnx) | MIT | No, installed by `setup.sh` |
+| [faster-whisper](https://github.com/SYSTRAN/faster-whisper), onnxruntime | MIT | No, installed by `setup.sh` |
+| [yt-dlp](https://github.com/yt-dlp/yt-dlp) | Unlicense | No, installed by `setup.sh` |
+| PyQt6, piper-tts (optional) | GPL-3.0 | No, installed by `setup.sh` |
+| [Lucide](https://lucide.dev) icons | ISC | Yes, baked into the menu art (`assets/licenses`) |
+| [Inter](https://rsms.me/inter/) font | OFL 1.1 | Yes (`assets/licenses`) |
