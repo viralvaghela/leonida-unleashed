@@ -174,6 +174,9 @@ The clips above are the highlights. This is the whole list. Every control and se
 - **Friends with routines.** Each friend has a home, a job and a hangout, and they're physically there on schedule.
   Text them, call them, ask where they are, meet up. They ask for rides and pay you for it.
 - **BBQs and house parties** that friends invite you to, and that are really there: grill, cooler, music, guests.
+  Walk up to the grill for a burger or the cooler for a beer.
+
+  <img src="docs/media/bbq.gif" width="640" alt="A friend's BBQ on the beach and a beer from the cooler">
 - **The iFruit phone** (with the companion): a full phone over the game with Face ID, notifications, Messages, Eyefind
   (the real web inside the phone), Music, Maps, Weazel News, the Fleeca bank, Car, Transit and Cab.
 
@@ -199,6 +202,8 @@ The clips above are the highlights. This is the whole list. Every control and se
 - **Premium Deluxe Motorsport.** Browse on a turntable, take a test drive, buy new or certified pre-owned. Mors Mutual
   delivers a replacement when an insured car gets wrecked. Park cars in your safehouse garage.
 - **Tow trucks.** A real truck comes, hooks your car and hauls it to LS Customs.
+
+  <img src="docs/media/tow.jpg" width="640" alt="A tow truck pulled up next to your car">
 - **Consequences.** Hit someone and they get out calm, angry or ready to fight. Drive off and it's a hit-and-run. Honk
   and drivers honk back. There are wrecks up ahead, speed cameras, plate checks, and license points that can get you
   suspended.
@@ -222,6 +227,8 @@ The clips above are the highlights. This is the whole list. Every control and se
   hurricanes. Weazel Weather posts warnings.
 - **Emergency services.** Ambulances with paramedics who treat the hurt, fire trucks that put out fires, and tow trucks
   that clear wrecks.
+
+  <img src="docs/media/ambulance.gif" width="640" alt="An ambulance arrives and paramedics kneel by a man on the sidewalk">
 - **Construction sites** that work during the day: bulldozers, forklifts, mixers, and crews drilling and welding.
 - **Leonida Live**, a live social feed of what's happening around the city.
 - **The chaos director** (off by default): set how much the world throws at you.
