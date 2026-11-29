@@ -37,7 +37,11 @@ the cops, and they'll do it if they want to. They can also say no.
 - **They remember you** for about 45 minutes, and rumours stay local to the neighbourhood where it happened.
   The big stuff ends up as clips on VibeLine's Trending page.
 - **They have lives.** The five people nearest you get a name and something to do. Two strangers standing together
-  will sometimes start their own conversation that you can listen in on.
+  will sometimes start their own conversation that you can listen in on:
+
+  > *"Dude, that guy wanted extra guac for free. Again."*<br>
+  > *"Yeah, but he tipped five bucks, so I'm calling it..."*<br>
+  > *"Five bucks? You're way too easy, Dario."*
 
 ### Dating, a girlfriend, and the aftermath
 
@@ -47,6 +51,13 @@ Walk up to any woman and try your luck. Each one has a hidden personality (a foo
 adrenaline junkie...) and an interest meter from 0 to 100 that the AI moves based on what you actually say and do.
 Take her for tacos, to the Observatory at sunset, skydiving, or propose on the spot (bold). Get interest high enough
 and she might become your girlfriend, who keeps her memory of you between sessions.
+
+**Spark** is the dating app on your phone. Swipe right on women who are actually nearby. Match, and she texts you
+where she is. Walk up and the date starts:
+
+<img src="docs/media/spark.gif" width="760" alt="A Spark match, her text, and meeting her on the beach">
+
+> *"Michael? Hey. You're way taller than your pics made you look."*
 
 | | |
 |---|---|
@@ -78,10 +89,31 @@ hold the nozzle and watch the gallons count up. Speed past a cop and he pulls yo
 your window and you can talk your way out of it (or not). Los Santos, Blaine County and the north each have their own
 weather, and once in a while a hurricane hits the city.
 
+Rear-end someone and they get out. This one wasn't calm about it:
+
+<img src="docs/media/crash.gif" width="760" alt="Rear-ending a car; the other driver gets out">
+
+> *"Brakes? Seriously? I'm fine, my car's not. Look at my bumper, dude."*
+
+Drive off and that's a hit-and-run. A few blocks later:
+
+<img src="docs/media/traffic-stop.gif" width="760" alt="Pulled over; the cop walks up to the window">
+
+> **Officer:** *"License and registration. [...] Hit-and-run, a few blocks back. You want to tell me why you didn't stop?"*<br>
+> **You:** *"Any chance I get off with a warning?"*<br>
+> **Officer:** *"A warning? You left the scene of a hit-and-run [...]. Nah. Ticket."*
+
+Then the guy you hit walks over: *"Brakes are shot, huh? Yeah, okay. Insurance, man. Now."*
+
 | | | |
 |---|---|---|
 | <img src="docs/media/pump.jpg" alt="Refuelling at the pump"> | <img src="docs/media/pulled-over.jpg" alt="Pulled over in the rain"> | <img src="docs/media/taxi.jpg" alt="Hailing a taxi in the storm"> |
 | Fill up at the pump. Drive off without paying and they call it in. | Pulled over in a storm. The cop decides: warning, ticket or arrest. | Hail a cab with **U**, ride in the back, tell the driver to step on it. |
+
+| | |
+|---|---|
+| <img src="docs/media/dealership.jpg" alt="Premium Deluxe Motorsport showroom"> | <img src="docs/media/gym.jpg" alt="Working out at Muscle Sands"> |
+| Premium Deluxe Motorsport: browse on the turntable, test drive, buy. | Muscle Sands: work out, and your real stamina and strength go up. |
 
 Your own music plays in any car (**.** and **,** to skip). Press **M**, type any song, and it plays a few seconds later.
 
@@ -197,6 +229,8 @@ The clips above are the highlights. This is the whole list. Every control and se
   at New Year and on the 4th of July.
 
 ### The classic trainer
+<img src="docs/media/bodyhop.gif" width="760" alt="Body hop into a stranger, then a shockwave">
+
 God mode, vehicles (400+ to spawn, Los Santos Customs), weapons, money, teleports, time and weather, a wardrobe for you
 and your girlfriend, photo mode with poses, powers (telekinesis, flight, shockwaves, lightning), rewinding time, and
 taking over anyone's body.
