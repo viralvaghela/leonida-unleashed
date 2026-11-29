@@ -1,0 +1,12 @@
+# AI companion for Leonida Unleashed (Python 3.11+)
+anthropic==2.14.0        # Anthropic API provider (the default "Claude (login)" provider uses the claude CLI instead)
+kokoro-onnx==0.6.1       # voices
+onnxruntime==1.32.0
+soundfile==0.14.0
+numpy==2.5.5
+faster-whisper==1.2.1    # your microphone (hold N)
+yt-dlp==2026.11.23       # M in a car: search and play any song
+PyQt6==6.12.1            # Eyefind: the real web browser inside the phone
+PyQt6-WebEngine==6.140.1
+python-xlib==0.33
+piper-tts==1.8.0         # optional fallback voices

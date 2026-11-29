@@ -1,0 +1,12 @@
+# your own data - never commit these
+GTAV_StoryTrainer/companion/ai_settings.json
+GTAV_StoryTrainer/companion/memory/
+GTAV_StoryTrainer/companion/voice_cache/
+GTAV_StoryTrainer/companion/browser_profile/
+GTAV_StoryTrainer/companion/.venv/
+GTAV_StoryTrainer/companion/kokoro/*.onnx
+GTAV_StoryTrainer/companion/kokoro/*.bin
+GTAV_StoryTrainer/companion/music/*.mp3
+GTAV_StoryTrainer/companion/voices/
+__pycache__/
+*.log

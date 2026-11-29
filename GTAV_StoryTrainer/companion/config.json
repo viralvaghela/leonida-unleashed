@@ -1,0 +1,12 @@
+{
+  "model": "haiku",
+  "effort": "low",
+  "port": 8765,
+  "history_turns": 8,
+  "volume": 1.0,
+  "whisper_model": "small.en",
+  "mic_device": "",
+  "tts": "kokoro",
+  "cpu_threads": 2,
+  "music_volume": 60
+}

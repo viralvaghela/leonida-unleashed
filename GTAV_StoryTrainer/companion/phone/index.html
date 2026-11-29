@@ -1,0 +1,687 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=430, initial-scale=1">
+<title>iFruit</title>
+<style>
+@font-face { font-family: "Inter"; src: url("fonts/Inter.woff2") format("woff2"); font-weight: 100 900; }
+:root {
+  --bg: #000; --card: #1c1c1e; --card2: #2c2c2e; --sep: #38383a; --text: #fff; --muted: #8e8e93; --blue: #0a84ff;
+  --green: #30d158; --red: #ff453a; --orange: #ff9f0a; --yellow: #ffd60a; --pink: #ff375f; --purple: #bf5af2;
+  --ease: cubic-bezier(.2, .8, .2, 1);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-user-select: none; user-select: none; }
+html, body { width: 430px; height: 900px; background: transparent; overflow: hidden; font-family: "Inter", "Noto Sans", sans-serif;
+  color: var(--text); -webkit-font-smoothing: antialiased; }
+input, textarea { -webkit-user-select: text; user-select: text; font-family: inherit; }
+button { font-family: inherit; border: none; background: none; color: inherit; cursor: pointer; }
+
+/* ---------------- the device ---------------- */
+#device { position: absolute; left: 6px; top: 6px; width: 418px; height: 888px; border-radius: 74px;
+  background: linear-gradient(145deg, #8a8d93 0%, #3d3f44 18%, #2a2b2f 50%, #4a4c52 82%, #9a9da3 100%);
+  box-shadow: 0 30px 60px rgba(0,0,0,.55), 0 0 0 1.5px rgba(255,255,255,.18) inset; padding: 4px; }
+#bezel { width: 100%; height: 100%; border-radius: 70px; background: #050505; padding: 10px; }
+#screen { position: relative; width: 390px; height: 860px; border-radius: 60px; overflow: hidden; background: #000; }
+.btn-side { position: absolute; width: 5px; border-radius: 3px; background: linear-gradient(90deg, #55585e, #2f3135); }
+#island { position: absolute; top: 11px; left: 50%; transform: translateX(-50%); width: 124px; height: 36px; border-radius: 20px;
+  background: #000; z-index: 50; transition: width .45s var(--ease), height .45s var(--ease), border-radius .45s var(--ease);
+  display: flex; align-items: center; gap: 10px; padding: 0 14px; overflow: hidden; }
+#island.expand { width: 352px; height: 74px; border-radius: 38px; }
+#island .ia { width: 42px; height: 42px; border-radius: 50%; flex: none; display: grid; place-items: center; font-weight: 700; font-size: 17px; }
+#island .it { opacity: 0; transition: opacity .25s .15s; min-width: 0; }
+#island.expand .it { opacity: 1; }
+#island .it b { display: block; font-size: 14px; }
+#island .it span { display: block; font-size: 13px; color: #d1d1d6; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 250px; }
+#status { position: absolute; top: 0; left: 0; right: 0; height: 54px; z-index: 40; display: flex; align-items: center;
+  justify-content: space-between; padding: 6px 34px 0 46px; font-weight: 600; font-size: 16px; pointer-events: none;
+  transition: color .3s; }
+#status.dark { color: #000; }
+#status .ic { display: flex; gap: 6px; align-items: center; }
+#homebar { position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%); width: 136px; height: 5px; border-radius: 3px;
+  background: rgba(255,255,255,.85); z-index: 60; cursor: pointer; }
+#homebar.dark { background: rgba(0,0,0,.75); }
+
+/* icons: Lucide SVGs as masks so they take any color */
+.i { display: inline-block; width: 22px; height: 22px; flex: none; vertical-align: middle; }
+
+/* ---------------- lock screen ---------------- */
+#lock { position: absolute; inset: 0; z-index: 30; display: flex; flex-direction: column; align-items: center; padding-top: 86px; isolation: isolate;
+  transition: transform .55s var(--ease), opacity .55s; }
+#lock.gone { transform: translateY(-100%); opacity: 0; pointer-events: none; }
+#lock .date { font-size: 19px; font-weight: 600; opacity: .9; }
+#lock .clock { font-size: 92px; font-weight: 700; letter-spacing: -2px; line-height: 1; margin-top: 2px; }
+#lock .faceid { position: absolute; top: 58px; display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 12px; opacity: .85; }
+#lock .notes { margin-top: auto; margin-bottom: 120px; width: 352px; display: flex; flex-direction: column; gap: 8px; }
+.note { background: rgba(40,40,45,.62); backdrop-filter: blur(24px); border-radius: 20px; padding: 12px 14px; display: flex; gap: 10px; }
+.note .ni { width: 36px; height: 36px; border-radius: 9px; display: grid; place-items: center; flex: none; }
+.note b { font-size: 14px; } .note p { font-size: 14px; color: #e5e5ea; line-height: 1.3; }
+.note small { margin-left: auto; color: #aeaeb2; font-size: 12px; }
+
+/* ---------------- wallpaper + home ---------------- */
+#wall { position: absolute; inset: 0; transition: filter .4s, transform .5s var(--ease); }
+.wall-0 { background: radial-gradient(circle at 20% 22%, #ff5a8a 0, transparent 42%), radial-gradient(circle at 85% 40%, #3a86ff 0, transparent 46%),
+  radial-gradient(circle at 30% 85%, #22d3a6 0, transparent 46%), radial-gradient(circle at 90% 95%, #ffb347 0, transparent 40%), linear-gradient(160deg, #141a3d, #3b1e5e); }
+.wall-1 { background: radial-gradient(circle at 70% 20%, #ff9f0a 0, transparent 40%), radial-gradient(circle at 20% 60%, #ff375f 0, transparent 45%),
+  radial-gradient(circle at 80% 90%, #bf5af2 0, transparent 45%), linear-gradient(170deg, #2b0f2e, #120a24); }
+.wall-2 { background: radial-gradient(circle at 30% 20%, #64d2ff 0, transparent 45%), radial-gradient(circle at 80% 70%, #30d158 0, transparent 45%),
+  linear-gradient(170deg, #062a3a, #0b1d16); }
+#home { position: absolute; inset: 0; padding: 62px 22px 0; transition: transform .45s var(--ease), opacity .3s, filter .4s; }
+#home.behind { transform: scale(.92); opacity: 0; filter: blur(6px); pointer-events: none; }
+.widgets { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-bottom: 18px; }
+.widget { height: 160px; border-radius: 24px; padding: 14px 16px; background: rgba(255,255,255,.14); backdrop-filter: blur(30px);
+  box-shadow: 0 1px 0 rgba(255,255,255,.18) inset; }
+.wtitle { font-size: 13px; font-weight: 700; opacity: .9; } .wbig { font-size: 44px; font-weight: 600; letter-spacing: -1px; }
+.wsub { font-size: 13px; opacity: .85; line-height: 1.3; }
+.rings { display: flex; align-items: center; gap: 10px; height: 100%; }
+.rings svg { width: 92px; height: 92px; flex: none; }
+.rlab { font-size: 12px; line-height: 1.6; } .rlab b { font-weight: 700; }
+.grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px 0; justify-items: center; }
+.app { width: 74px; display: flex; flex-direction: column; align-items: center; gap: 6px; cursor: pointer; }
+.app:active .icon { transform: scale(.9); filter: brightness(.8); }
+.icon { width: 64px; height: 64px; border-radius: 15px; display: grid; place-items: center; position: relative;
+  box-shadow: 0 6px 14px rgba(0,0,0,.28); transition: transform .15s; }
+.icon::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(180deg, rgba(255,255,255,.22), transparent 55%); }
+.icon .i { width: 34px; height: 34px; color: #fff; filter: drop-shadow(0 1px 1px rgba(0,0,0,.2)); }
+.icon .badge { position: absolute; top: -6px; right: -6px; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 11px; background: var(--red);
+  font-size: 13px; font-weight: 700; display: grid; place-items: center; z-index: 2; }
+.label { font-size: 12px; font-weight: 500; text-shadow: 0 1px 3px rgba(0,0,0,.45); white-space: nowrap; }
+.dots { display: flex; gap: 8px; justify-content: center; position: absolute; bottom: 128px; left: 0; right: 0; }
+.dots i { width: 7px; height: 7px; border-radius: 50%; background: rgba(255,255,255,.4); } .dots i.on { background: #fff; }
+.dock { position: absolute; bottom: 18px; left: 14px; right: 14px; height: 96px; border-radius: 34px; background: rgba(255,255,255,.2);
+  backdrop-filter: blur(30px); display: flex; justify-content: space-around; align-items: center; padding: 0 6px; }
+.dock .label { display: none; }
+
+/* ---------------- app windows ---------------- */
+#apps { position: absolute; inset: 0; pointer-events: none; }
+.win { position: absolute; inset: 0; background: var(--bg); pointer-events: auto; display: flex; flex-direction: column;
+  transform: scale(.4); opacity: 0; border-radius: 60px; transition: transform .42s var(--ease), opacity .3s, border-radius .42s; }
+.win.open { transform: none; opacity: 1; border-radius: 0; }
+.win.light { background: #f2f2f7; color: #000; }
+.page { position: absolute; inset: 0; display: flex; flex-direction: column; transition: transform .38s var(--ease); background: inherit; }
+.page.pushed { transform: translateX(-30%); }
+.page.incoming { transform: translateX(100%); }
+.nav { padding: 60px 18px 6px; flex: none; }
+.navbar { display: flex; align-items: center; justify-content: space-between; height: 32px; }
+.back { color: var(--blue); display: flex; align-items: center; gap: 2px; font-size: 17px; cursor: pointer; }
+.back .i { width: 26px; height: 26px; }
+.navact { color: var(--blue); font-size: 17px; cursor: pointer; display: flex; gap: 14px; }
+.title { font-size: 34px; font-weight: 800; letter-spacing: -.6px; margin-top: 4px; }
+.scroll { flex: 1; overflow-y: auto; padding: 6px 16px 40px; }
+.scroll::-webkit-scrollbar { width: 0; }
+.group { background: var(--card); border-radius: 14px; overflow: hidden; margin: 10px 0 18px; }
+.win.light .group { background: #fff; }
+.row { display: flex; align-items: center; gap: 12px; padding: 12px 14px; position: relative; cursor: pointer; min-height: 52px; }
+.row + .row::before { content: ""; position: absolute; top: 0; left: 58px; right: 0; height: .5px; background: var(--sep); }
+.row:active { background: rgba(255,255,255,.08); }
+.row .tx { flex: 1; min-width: 0; } .row .tx b { display: block; font-size: 16px; font-weight: 600; }
+.row .tx span { display: block; font-size: 14px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.row .rt { color: var(--muted); font-size: 14px; display: flex; align-items: center; gap: 4px; }
+.ri { width: 32px; height: 32px; border-radius: 8px; display: grid; place-items: center; flex: none; }
+.ri .i { width: 19px; height: 19px; color: #fff; }
+.avatar { width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; font-size: 18px; flex: none; color: #fff; }
+.section { font-size: 13px; color: var(--muted); text-transform: uppercase; letter-spacing: .4px; margin: 14px 4px 0; }
+.empty { color: var(--muted); text-align: center; padding: 50px 20px; font-size: 15px; line-height: 1.5; }
+.pill { display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px; border-radius: 18px; background: var(--card2); font-size: 14px; font-weight: 600; cursor: pointer; }
+.btn { background: var(--blue); color: #fff; border-radius: 14px; padding: 14px; font-size: 17px; font-weight: 600; width: 100%; cursor: pointer; text-align: center; }
+.btn:active { filter: brightness(.85); }
+.search { display: flex; align-items: center; gap: 8px; background: var(--card2); border-radius: 12px; padding: 9px 12px; margin: 10px 0 4px; color: var(--muted); }
+.search input { flex: 1; background: none; border: none; outline: none; color: var(--text); font-size: 16px; }
+.toast { position: absolute; left: 50%; bottom: 110px; transform: translateX(-50%) translateY(20px); background: rgba(50,50,55,.92); backdrop-filter: blur(20px);
+  padding: 11px 18px; border-radius: 22px; font-size: 14px; font-weight: 600; opacity: 0; transition: .3s var(--ease); z-index: 80; white-space: nowrap; }
+.toast.on { opacity: 1; transform: translateX(-50%); }
+.sheet-bg { position: absolute; inset: 0; background: rgba(0,0,0,.45); z-index: 70; opacity: 0; transition: .3s; }
+.sheet { position: absolute; left: 0; right: 0; bottom: 0; max-height: 70%; background: #1c1c1e; border-radius: 16px 16px 0 0; z-index: 71;
+  transform: translateY(100%); transition: transform .38s var(--ease); padding: 10px 16px 40px; overflow-y: auto; }
+.sheet.on { transform: none; } .sheet-bg.on { opacity: 1; }
+.grabber { width: 38px; height: 5px; border-radius: 3px; background: #48484a; margin: 0 auto 12px; }
+
+/* Messages */
+.thread { flex: 1; overflow-y: auto; padding: 10px 14px 14px; display: flex; flex-direction: column; gap: 4px; }
+.bub { max-width: 76%; padding: 9px 13px; border-radius: 19px; font-size: 16px; line-height: 1.3; word-wrap: break-word; }
+.bub.in { background: #262628; align-self: flex-start; border-bottom-left-radius: 6px; }
+.bub.out { background: linear-gradient(180deg, #1f8cff, #0a74f0); align-self: flex-end; border-bottom-right-radius: 6px; }
+.bub a { color: inherit; }
+.compose { display: flex; gap: 8px; padding: 8px 12px 30px; align-items: center; flex: none; }
+.compose input { flex: 1; background: #1c1c1e; border: 1px solid #3a3a3c; border-radius: 20px; padding: 9px 14px; color: #fff; font-size: 16px; outline: none; }
+.send { width: 34px; height: 34px; border-radius: 50%; background: var(--blue); display: grid; place-items: center; }
+.send .i { width: 18px; height: 18px; color: #fff; }
+.chathead { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 54px 0 8px; border-bottom: .5px solid #2c2c2e; flex: none; position: relative; }
+.chathead .back { position: absolute; left: 12px; top: 62px; }
+.chathead b { font-size: 13px; font-weight: 600; }
+
+/* Contact card */
+.ccard { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 10px 0 20px; }
+.ccard .avatar { width: 104px; height: 104px; font-size: 42px; }
+.ccard h2 { font-size: 28px; } .ccard p { color: var(--muted); font-size: 14px; text-align: center; padding: 0 30px; }
+.actions { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; width: 100%; }
+.act { background: var(--card); border-radius: 12px; padding: 10px 0; display: flex; flex-direction: column; align-items: center; gap: 4px; color: var(--blue); font-size: 12px; cursor: pointer; }
+.act .i { width: 22px; height: 22px; }
+
+/* VibeLine */
+.tabs { display: flex; gap: 6px; padding: 0 16px 8px; flex: none; }
+.tab { flex: 1; text-align: center; padding: 8px; border-radius: 10px; font-size: 14px; font-weight: 600; color: var(--muted); cursor: pointer; }
+.tab.on { background: var(--card2); color: #fff; }
+.stories { display: flex; gap: 14px; overflow-x: auto; padding: 6px 2px 14px; }
+.stories::-webkit-scrollbar { height: 0; }
+.story { display: flex; flex-direction: column; align-items: center; gap: 5px; font-size: 11px; width: 66px; flex: none; }
+.story .ring { padding: 3px; border-radius: 50%; background: linear-gradient(45deg, #feda75, #fa7e1e, #d62976, #962fbf, #4f5bd5); }
+.story .avatar { border: 3px solid #000; width: 60px; height: 60px; }
+.post { background: #0d0d0e; border-radius: 18px; overflow: hidden; margin-bottom: 18px; border: .5px solid #2c2c2e; }
+.post .ph { display: flex; align-items: center; gap: 10px; padding: 10px 12px; }
+.post .ph .avatar { width: 34px; height: 34px; font-size: 14px; }
+.post .ph b { font-size: 14px; } .post .ph span { font-size: 12px; color: var(--muted); display: block; }
+.post .media { aspect-ratio: 1 / 1; display: grid; place-items: center; padding: 26px; font-size: 22px; font-weight: 700; text-align: center; line-height: 1.3; }
+.post .bar { display: flex; gap: 16px; padding: 10px 12px 4px; } .post .bar .i { width: 24px; height: 24px; }
+.post .cap { padding: 2px 12px 12px; font-size: 14px; line-height: 1.4; } .post .cap b { margin-right: 6px; }
+.post .cm { padding: 0 12px 4px; font-size: 13px; color: #c7c7cc; }
+
+/* Spark */
+.stack { position: relative; height: 520px; margin: 4px 4px 0; }
+.card { position: absolute; inset: 0; border-radius: 26px; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end;
+  padding: 20px; box-shadow: 0 10px 30px rgba(0,0,0,.4); transition: transform .45s var(--ease), opacity .45s; }
+.card h2 { font-size: 32px; font-weight: 800; } .card h2 span { font-weight: 400; }
+.card p { font-size: 15px; line-height: 1.4; opacity: .95; } .card .meta { display: flex; gap: 6px; font-size: 13px; opacity: .9; margin: 4px 0 8px; }
+.card .shade { position: absolute; inset: 0; background: linear-gradient(180deg, transparent 40%, rgba(0,0,0,.75)); }
+.card > * { position: relative; }
+.card .big { position: absolute; top: 38%; left: 50%; transform: translate(-50%, -50%); font-size: 120px; font-weight: 800; opacity: .25; }
+.card.out-l { transform: translateX(-140%) rotate(-18deg); opacity: 0; } .card.out-r { transform: translateX(140%) rotate(18deg); opacity: 0; }
+.swipe { display: flex; justify-content: center; gap: 34px; margin: 18px 0; }
+.swipe button { width: 64px; height: 64px; border-radius: 50%; background: #1c1c1e; display: grid; place-items: center; box-shadow: 0 6px 18px rgba(0,0,0,.4); }
+.swipe button .i { width: 30px; height: 30px; }
+
+/* Music */
+.np { margin: 6px 0 16px; padding: 18px; border-radius: 22px; background: linear-gradient(160deg, #ff375f, #7a1d6e); display: flex; flex-direction: column; gap: 14px; }
+.art { width: 100%; aspect-ratio: 1; border-radius: 16px; background: linear-gradient(135deg, #ffd60a, #ff375f 50%, #5e5ce6); display: grid; place-items: center; box-shadow: 0 16px 30px rgba(0,0,0,.35); }
+.art .i { width: 90px; height: 90px; color: rgba(255,255,255,.9); }
+.np b { font-size: 20px; } .np span { opacity: .85; font-size: 14px; }
+.ctl { display: flex; justify-content: space-around; align-items: center; }
+.ctl .i { width: 34px; height: 34px; } .ctl .play .i { width: 48px; height: 48px; }
+
+/* Bank */
+.cc { height: 200px; border-radius: 20px; padding: 20px; margin: 8px 0 18px; display: flex; flex-direction: column; justify-content: space-between;
+  background: linear-gradient(135deg, #0b6b3a, #0f9d58 50%, #34c38f); box-shadow: 0 14px 28px rgba(0,0,0,.35); }
+.cc .bal { font-size: 36px; font-weight: 800; letter-spacing: -1px; } .cc .nm { font-size: 14px; opacity: .9; letter-spacing: 2px; }
+
+/* Car */
+.car { border-radius: 22px; padding: 18px; margin: 8px 0 16px; background: linear-gradient(160deg, #1e2a44, #0b0f1a); }
+.car h2 { font-size: 26px; } .car .plate { display: inline-block; margin-top: 6px; padding: 3px 10px; border-radius: 6px; background: #f2f2f7; color: #0a2a6e; font-weight: 800; letter-spacing: 2px; font-size: 14px; }
+.meters { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+.meter { background: rgba(255,255,255,.08); border-radius: 14px; padding: 10px 12px; font-size: 12px; color: #c7c7cc; }
+.meter b { display: block; font-size: 20px; color: #fff; } .bar2 { height: 6px; border-radius: 3px; background: rgba(255,255,255,.15); margin-top: 6px; overflow: hidden; }
+.bar2 i { display: block; height: 100%; background: var(--green); border-radius: 3px; }
+.tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.tile { background: var(--card); border-radius: 16px; padding: 14px 8px; display: flex; flex-direction: column; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; cursor: pointer; }
+.tile:active { background: var(--card2); } .tile .i { width: 28px; height: 28px; color: var(--blue); }
+
+/* News */
+.story-card { border-radius: 18px; overflow: hidden; background: var(--card); margin-bottom: 14px; cursor: pointer; }
+.story-card .img { height: 180px; background: #2c2c2e center / cover; }
+.story-card .t { padding: 12px 14px 14px; } .story-card b { font-size: 17px; line-height: 1.3; display: block; }
+.story-card span { color: var(--muted); font-size: 13px; display: block; margin-top: 6px; }
+
+/* Eyefind (browser chrome around the real web view) */
+.webbar { position: absolute; left: 0; right: 0; bottom: 0; height: 120px; background: rgba(28,28,30,.96); backdrop-filter: blur(20px);
+  padding: 10px 14px 30px; display: flex; flex-direction: column; gap: 10px; z-index: 5; }
+.addr { background: #2c2c2e; border-radius: 12px; padding: 10px 14px; font-size: 15px; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer; }
+.webtools { display: flex; justify-content: space-around; color: var(--blue); }
+.webtools .i { width: 26px; height: 26px; cursor: pointer; } .webtools .off { color: #48484a; }
+.favs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px 6px; margin-top: 12px; }
+.fav { display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 12px; cursor: pointer; }
+.fav div { width: 60px; height: 60px; border-radius: 14px; display: grid; place-items: center; font-size: 24px; font-weight: 800; }
+</style>
+</head>
+<body>
+<div id="device">
+  <div class="btn-side" style="left:-4px;top:150px;height:34px"></div>
+  <div class="btn-side" style="left:-4px;top:210px;height:64px"></div>
+  <div class="btn-side" style="left:-4px;top:286px;height:64px"></div>
+  <div class="btn-side" style="right:-4px;top:240px;height:96px"></div>
+  <div id="bezel"><div id="screen">
+    <div id="wall" class="wall-0"></div>
+    <div id="home"></div>
+    <div id="apps"></div>
+    <div id="lock"></div>
+    <div id="status"><span id="clock">9:41</span><span class="ic"><i class="i" data-i="signal" style="width:18px;height:18px"></i><i class="i" data-i="wifi" style="width:18px;height:18px"></i><i class="i" data-i="battery-full" style="width:26px;height:26px"></i></span></div>
+    <div id="island"><div class="ia"></div><div class="it"><b></b><span></span></div></div>
+    <div id="homebar" title="Home"></div>
+    <div class="toast" id="toast"></div>
+  </div></div>
+</div>
+<script src="icons.js"></script>
+<script>
+"use strict";
+const API = location.protocol.startsWith("http") ? location.origin : "http://127.0.0.1:8765";  // served by the companion
+let S = {};                 // the latest game state
+let seenMsgs = 0;           // for notification banners
+const local = JSON.parse(localStorage.getItem("ifruit") || '{"sent":{},"wall":0,"passed":[]}');
+const save = () => localStorage.setItem("ifruit", JSON.stringify(local));
+const $ = (s, el = document) => el.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const gtaText = s => esc(String(s ?? "").replace(/~[a-zA-Z]~/g, ""));   // strip GTA color codes
+const svgIcon = (n, style = "") => `<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="${style}">${(window.ICON && ICON[n]) || ""}</svg>`;
+const ic = svgIcon;
+function paintIcons(root = document) {
+  root.querySelectorAll("i.i[data-i]").forEach(el => { el.outerHTML = svgIcon(el.dataset.i, el.getAttribute("style") || ""); });
+}
+const COLORS = ["#ff375f", "#ff9f0a", "#30d158", "#0a84ff", "#5e5ce6", "#bf5af2", "#64d2ff", "#ff453a", "#ffd60a"];
+const hue = s => { let h = 0; for (const c of String(s)) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h; };
+const avatar = (name, size = "") => { const c = COLORS[hue(name) % COLORS.length], c2 = COLORS[(hue(name) >> 3) % COLORS.length];
+  return `<div class="avatar" style="background:linear-gradient(135deg,${c},${c2});${size}">${esc(String(name || "?").trim()[0] || "?").toUpperCase()}</div>`; };
+
+async function post(path, body) {
+  try { await fetch(API + path, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) }); } catch (e) {}
+}
+const act = (a, args = {}) => post("/phone_action", { a, ...args });
+function toast(t) { const el = $("#toast"); el.textContent = t; el.classList.add("on"); clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove("on"), 1900); }
+
+/* ---------------- apps ---------------- */
+const APPS = {
+  messages: { name: "Messages", g: "linear-gradient(180deg,#5ff777,#0bbd2a)", i: "message-circle", open: openMessages },
+  phone: { name: "Phone", g: "linear-gradient(180deg,#5ff777,#0bbd2a)", i: "phone", open: openContacts },
+  eyefind: { name: "Eyefind", g: "linear-gradient(180deg,#5ac8fa,#0a63e0)", i: "globe", open: openEyefind },
+  music: { name: "Music", g: "linear-gradient(180deg,#ff6482,#fa2d48)", i: "music", open: openMusic },
+  vibeline: { name: "VibeLine", g: "linear-gradient(45deg,#feda75,#fa7e1e 25%,#d62976 50%,#962fbf 75%,#4f5bd5)", i: "sparkles", open: openVibe },
+  spark: { name: "Spark", g: "linear-gradient(135deg,#ff9a3c,#ff2d55)", i: "flame", open: openSpark },
+  maps: { name: "Maps", g: "linear-gradient(160deg,#9be15d,#00b4db)", i: "map", open: openMaps },
+  news: { name: "Weazel News", g: "linear-gradient(180deg,#ff3b30,#a3001b)", i: "newspaper", open: openNews },
+  fleeca: { name: "Fleeca", g: "linear-gradient(135deg,#0f9d58,#0b6b3a)", i: "wallet", open: openBank },
+  car: { name: "Car", g: "linear-gradient(160deg,#3a4a6b,#0b0f1a)", i: "car", open: openCar },
+  snacks: { name: "Snacks", g: "linear-gradient(180deg,#ffd60a,#ff9f0a)", i: "shopping-bag", open: openSnacks },
+  transit: { name: "Transit", g: "linear-gradient(180deg,#ffcc00,#ff8c00)", i: "train-front", open: openTransit },
+  cab: { name: "Cab", g: "linear-gradient(180deg,#ffe066,#f5b700)", i: "car-taxi-front", open: openCab },
+  settings: { name: "Settings", g: "linear-gradient(180deg,#a1a1a6,#636366)", i: "settings", open: openSettings },
+};
+const GRID = ["vibeline", "spark", "maps", "news", "fleeca", "car", "snacks", "transit", "cab", "settings"];
+const DOCK = ["phone", "messages", "eyefind", "music"];
+
+function appIcon(id, badge = 0) {
+  const a = APPS[id];
+  return `<div class="app" onclick="launch('${id}')"><div class="icon" style="background:${a.g}">${ic(a.i)}${badge ? `<span class="badge">${badge}</span>` : ""}</div><div class="label">${a.name}</div></div>`;
+}
+
+function rings() {
+  const n = S.needs || { food: 0, energy: 0, fitness: 0 };
+  const ring = (r, v, c) => { const L = 2 * Math.PI * r; return `<circle cx="46" cy="46" r="${r}" stroke="${c}33" stroke-width="10" fill="none"/>
+    <circle cx="46" cy="46" r="${r}" stroke="${c}" stroke-width="10" fill="none" stroke-linecap="round" stroke-dasharray="${L * Math.max(0.001, v / 100)} ${L}" transform="rotate(-90 46 46)"/>`; };
+  return `<svg viewBox="0 0 92 92">${ring(40, n.food, "#ff375f")}${ring(28, n.energy, "#a3f900")}${ring(16, n.fitness, "#64d2ff")}</svg>
+    <div class="rlab"><b style="color:#ff375f">Food</b> ${n.food}%<br><b style="color:#a3f900">Energy</b> ${n.energy}%<br><b style="color:#64d2ff">Fitness</b> ${n.fitness}%</div>`;
+}
+
+function weatherIcon(w) { w = String(w || "").toLowerCase();
+  return w.includes("thunder") || w.includes("hurricane") ? "cloud-lightning" : w.includes("rain") ? "cloud-rain" : w.includes("fog") ? "cloud-fog"
+    : w.includes("overcast") || w.includes("cloud") ? "cloud" : (S.hour >= 20 || S.hour < 6) ? "moon" : "sun"; }
+
+function renderHome() {
+  const unread = (S.inbox || []).length;
+  $("#home").innerHTML = `
+    <div class="widgets">
+      <div class="widget"><div class="wtitle">${esc(S.zoneName || "Los Santos")} ${ic("locate-fixed", "width:12px;height:12px")}</div>
+        <div class="wbig">${S.temp ?? 24}°</div>${ic(weatherIcon(S.weather), "width:26px;height:26px")}
+        <div class="wsub">${esc(S.weather || "Clear")}<br>${esc(S.date || "")}</div></div>
+      <div class="widget"><div class="rings">${rings()}</div></div>
+    </div>
+    <div class="grid">${GRID.map(id => appIcon(id)).join("")}</div>
+    <div class="dots"><i class="on"></i><i></i></div>
+    <div class="dock">${DOCK.map(id => appIcon(id, id === "messages" ? Math.min(unread, 99) : 0)).join("")}</div>`;
+}
+
+function renderLock() {
+  const notes = (S.inbox || []).slice(0, 3).map(m => `<div class="note"><div class="ni" style="background:linear-gradient(180deg,#5ff777,#0bbd2a)">${ic("message-circle", "color:#fff;width:20px;height:20px")}</div>
+    <div style="min-width:0;flex:1"><div style="display:flex"><b>${esc(m.from)}</b><small>now</small></div><p>${gtaText(m.text)}</p></div></div>`).join("");
+  $("#lock").innerHTML = `<div class="wall-${local.wall || 0}" style="position:absolute;inset:0;z-index:-1;filter:brightness(.75) saturate(1.1)"></div><div class="faceid">${ic("lock-open", "width:22px;height:22px")}</div>
+    <div class="date">${esc(S.dayName || "")} ${esc(S.date || "")}</div><div class="clock">${esc(S.time || "9:41")}</div>
+    <div class="notes">${notes}</div>`;
+}
+
+/* ---------------- windows & navigation ---------------- */
+let win = null, pages = [];
+function launch(id) {
+  closeApp(true);
+  const el = document.createElement("div");
+  el.className = "win";
+  el.dataset.app = id;
+  $("#apps").appendChild(el);
+  win = el; pages = [];
+  $("#home").classList.add("behind");
+  requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add("open")));
+  APPS[id].open();
+}
+function closeApp(instant) {
+  if (!win) return;
+  const el = win; win = null; pages = [];
+  if (el.dataset.app === "eyefind") post("/phone_action", { a: "web", op: "close" });
+  $("#home").classList.remove("behind");
+  if (instant) { el.remove(); return; }
+  el.classList.remove("open"); setTimeout(() => el.remove(), 420);
+  setStatusDark(false);
+}
+function page(html, onRender) {           // push a page onto the current app
+  const p = document.createElement("div");
+  p.className = "page" + (pages.length ? " incoming" : "");
+  p.innerHTML = html; paintIcons(p);
+  win.appendChild(p);
+  if (pages.length) { const prev = pages[pages.length - 1]; requestAnimationFrame(() => { prev.el.classList.add("pushed"); p.classList.remove("incoming"); }); }
+  const entry = { el: p, onRender };
+  pages.push(entry);
+  if (onRender) onRender(p);
+  return p;
+}
+function popPage() {
+  if (pages.length <= 1) { closeApp(); return; }
+  const top = pages.pop(), prev = pages[pages.length - 1];
+  top.el.classList.add("incoming"); prev.el.classList.remove("pushed");
+  setTimeout(() => top.el.remove(), 380);
+  if (top.onClose) top.onClose();
+}
+function nav(title, back = "") {
+  return `<div class="nav"><div class="navbar"><div class="back" onclick="popPage()">${ic("chevron-left")}${esc(back || (pages.length ? "Back" : "Home"))}</div><div class="navact"></div></div><div class="title">${esc(title)}</div></div>`;
+}
+function setStatusDark(d) { $("#status").classList.toggle("dark", d); $("#homebar").classList.toggle("dark", d); }
+function refreshTop() { const t = pages[pages.length - 1]; if (t && t.onRender && !t.el.contains(document.activeElement)) t.onRender(t.el); }
+
+/* ---------------- Messages ---------------- */
+function threads() {
+  const map = new Map();
+  const add = (id, name) => { if (!map.has(id)) map.set(id, { id, name, msgs: [] }); return map.get(id); };
+  for (const c of S.contacts || []) add(c.id, c.name);
+  if (S.partner) add("partner", S.partner.name);
+  for (const m of [...(S.inbox || [])].reverse()) { const t = add(m.contactId || "x:" + m.from, m.from); t.msgs.push({ in: true, text: m.text, at: m.n }); }
+  for (const [id, arr] of Object.entries(local.sent)) { const t = map.get(id); if (t) for (const s of arr) t.msgs.push({ in: false, text: s.text, at: s.n }); }
+  for (const t of map.values()) t.msgs.sort((a, b) => a.at - b.at);
+  return [...map.values()].filter(t => t.msgs.length).sort((a, b) => (b.msgs.at(-1).at) - (a.msgs.at(-1).at));
+}
+function openMessages() {
+  page(nav("Messages") + `<div class="scroll" id="tl"></div>`, el => {
+    const ts = threads();
+    $("#tl", el).innerHTML = (`<div class="search">${ic("search", "width:18px;height:18px")}<input placeholder="Search" disabled></div>`) +
+      (ts.length ? `<div class="group">${ts.map(t => `<div class="row" onclick="openChat('${esc(t.id)}','${esc(t.name)}')">${avatar(t.name)}
+        <div class="tx"><b>${esc(t.name)}</b><span>${gtaText(t.msgs.at(-1).text)}</span></div><div class="rt">${ic("chevron-right", "width:16px;height:16px")}</div></div>`).join("")}</div>`
+        : `<div class="empty">No messages yet.<br>Make friends on VibeLine and they'll text you.</div>`) +
+      `<div class="section">New message</div><div class="group">${(S.contacts || []).concat(S.partner ? [{ id: "partner", name: S.partner.name }] : []).map(c =>
+        `<div class="row" onclick="openChat('${esc(c.id)}','${esc(c.name)}')">${avatar(c.name)}<div class="tx"><b>${esc(c.name)}</b></div></div>`).join("") || '<div class="row"><div class="tx"><span>No contacts</span></div></div>'}</div>`;
+    paintIcons(el);
+  });
+}
+function whoOf(id) { if (id === "partner") return -2; const c = (S.contacts || []).find(c => c.id === id); return c ? c.idx : null; }
+function openChat(id, name) {
+  const p = page(`<div class="chathead"><div class="back" onclick="popPage()">${ic("chevron-left")}</div>${avatar(name, "width:52px;height:52px")}<b>${esc(name)} ${ic("chevron-right", "width:10px;height:10px")}</b></div>
+    <div class="thread" id="th"></div>
+    <div class="compose"><input id="msg" placeholder="iMessage" autocomplete="off"><div class="send" id="snd">${ic("arrow-up")}</div></div>`, el => {
+      const t = threads().find(t => t.id === id);
+      const th = $("#th", el);
+      th.innerHTML = t ? t.msgs.map(m => `<div class="bub ${m.in ? "in" : "out"}">${linkify(m.text)}</div>`).join("") : `<div class="empty">Say hi to ${esc(name)}.</div>`;
+      th.scrollTop = th.scrollHeight;
+    });
+  const send = () => { const inp = $("#msg", p); const text = inp.value.trim(); if (!text) return;
+    const who = whoOf(id); if (who === null) { toast("You can't text them"); return; }
+    (local.sent[id] = local.sent[id] || []).push({ text, n: Date.now() }); save();
+    act("text", { who, text }); inp.value = ""; pages.at(-1).onRender(p); };
+  $("#snd", p).onclick = send;
+  $("#msg", p).addEventListener("keydown", e => { if (e.key === "Enter") send(); e.stopPropagation(); });
+  setTimeout(() => $("#msg", p).focus(), 400);
+}
+function linkify(t) { return gtaText(t).replace(/(https?:\/\/[^\s]+)/g, '<a onclick="webOpen(\'$1\')">$1</a>'); }
+
+/* ---------------- Phone / contacts ---------------- */
+function openContacts() {
+  page(nav("Contacts") + `<div class="scroll" id="cl"></div>`, el => {
+    const list = (S.partner ? [{ id: "partner", idx: -2, name: S.partner.name, where: S.partner.where, fav: true }] : []).concat(S.contacts || []);
+    $("#cl", el).innerHTML = list.length ? `<div class="group">${list.map(c => `<div class="row" onclick="openContact('${esc(c.id)}')">${avatar(c.name)}
+      <div class="tx"><b>${esc(c.name)}${c.fav ? " ❤" : ""}</b><span>${gtaText(c.where || "")}</span></div>${ic("chevron-right", "width:16px;height:16px;color:#5a5a5e")}</div>`).join("")}</div>`
+      : `<div class="empty">No contacts yet.<br>Meet people, then add them on VibeLine.</div>`;
+    paintIcons(el);
+  });
+}
+function openContact(id) {
+  const c = id === "partner" ? { id, idx: -2, name: S.partner.name, where: S.partner.where, extra: `Relationship ${S.partner.rel}/100 · ${S.partner.mood}` }
+    : (S.contacts || []).find(c => c.id === id);
+  if (!c) return;
+  page(nav("", "Contacts") + `<div class="scroll"><div class="ccard">${avatar(c.name)}<h2>${esc(c.name)}</h2><p>${gtaText(c.where || "")}${c.extra ? "<br>" + esc(c.extra) : ""}${c.friendship != null ? `<br>Friendship ${c.friendship}/100` : ""}</p>
+    <div class="actions">
+      <div class="act" onclick="openChat('${esc(c.id)}','${esc(c.name)}')">${ic("message-circle")}message</div>
+      <div class="act" onclick="act('call',{who:${c.idx}});toast('Calling ${esc(c.name)}... hold N to talk')">${ic("phone")}call</div>
+      <div class="act" onclick="act('where',{who:${c.idx}});toast('Asked where they are')">${ic("map-pin")}where?</div>
+      <div class="act" onclick="act('invite',{who:${c.idx}});toast('Invited to hang out')">${ic("users")}hang out</div>
+    </div></div>
+    <div class="group"><div class="row" onclick="act('comeover',{who:${c.idx}});toast('Asked them to come over')"><div class="ri" style="background:#5e5ce6">${ic("house")}</div><div class="tx"><b>Ask to come to you</b></div></div></div></div>`);
+}
+
+/* ---------------- Eyefind (the real web) ---------------- */
+let web = { url: "", title: "", back: false, fwd: false, open: false };
+window.onWeb = w => { Object.assign(web, w); const t = pages.at(-1); if (win && win.dataset.app === "eyefind" && t && t.onRender) t.onRender(t.el); };
+const FAVS = [["Instagram", "https://www.instagram.com", "linear-gradient(45deg,#feda75,#d62976,#4f5bd5)"], ["Reddit", "https://www.reddit.com", "#ff4500"],
+  ["YouTube", "https://m.youtube.com", "#ff0000"], ["X", "https://x.com", "#000"], ["BBC News", "https://www.bbc.com/news", "#b80000"],
+  ["Wikipedia", "https://en.m.wikipedia.org", "#f8f9fa"], ["Twitch", "https://m.twitch.tv", "#9146ff"], ["Weather", "https://wttr.in/Los_Angeles", "#0a84ff"]];
+function webOpen(url) {
+  if (!win || win.dataset.app !== "eyefind") launch("eyefind");
+  web.open = true; act("web", { op: "open", url }); const t = pages.at(-1); if (t && t.onRender) t.onRender(t.el);
+}
+function webGo(q) { q = q.trim(); if (!q) return; webOpen(/^[\w-]+(\.[\w-]+)+(\/\S*)?$/.test(q) || q.startsWith("http") ? (q.startsWith("http") ? q : "https://" + q) : "https://duckduckgo.com/?q=" + encodeURIComponent(q)); }
+function openEyefind() {
+  page(`<div style="position:absolute;inset:0" id="ef"></div>`, el => {
+    const ef = $("#ef", el);
+    if (!web.open) {
+      ef.innerHTML = `<div class="nav"><div class="navbar"><div class="back" onclick="closeApp()">${ic("chevron-left")}Home</div></div><div class="title">Eyefind</div></div>
+        <div class="scroll"><div class="search">${ic("search", "width:18px;height:18px")}<input id="q" placeholder="Search or enter website"></div>
+        <div class="section">Favorites</div><div class="favs">${FAVS.map(([n, u, c]) => `<div class="fav" onclick="webOpen('${u}')"><div style="background:${c};color:${n === "Wikipedia" ? "#000" : "#fff"}">${n[0]}</div>${n}</div>`).join("")}</div></div>`;
+      const q = $("#q", ef); q.addEventListener("keydown", e => { e.stopPropagation(); if (e.key === "Enter") webGo(q.value); });
+    } else {
+      ef.innerHTML = `<div style="position:absolute;inset:0;background:#fff"></div><div class="webbar"><div class="addr" onclick="webAddr()">${esc(web.title || web.url || "Loading...")}</div>
+        <div class="webtools"><span class="${web.back ? "" : "off"}" onclick="act('web',{op:'back'})">${ic("chevron-left")}</span><span class="${web.fwd ? "" : "off"}" onclick="act('web',{op:'forward'})">${ic("chevron-right")}</span>
+        <span onclick="shareSheet(web.url, web.title)">${ic("share")}</span><span onclick="act('web',{op:'reload'})">${ic("refresh-cw")}</span><span onclick="webDone()">${ic("house")}</span></div></div>`;
+    }
+    paintIcons(ef);
+  });
+}
+function webAddr() { const q = prompt("Search or enter website", web.url); if (q) webGo(q); }
+function webDone() { web.open = false; act("web", { op: "close" }); const t = pages.at(-1); if (t) t.onRender(t.el); }
+function shareSheet(url, title, kind = "link") {
+  const ppl = (S.contacts || []).map(c => ({ who: c.idx, name: c.name })).concat(S.partner ? [{ who: -2, name: S.partner.name }] : []);
+  const bg = document.createElement("div"); bg.className = "sheet-bg";
+  const sh = document.createElement("div"); sh.className = "sheet";
+  sh.innerHTML = `<div class="grabber"></div><div style="font-weight:700;margin-bottom:8px">Send to</div>` +
+    (ppl.length ? `<div class="group">${ppl.map(p => `<div class="row" data-w="${p.who}">${avatar(p.name)}<div class="tx"><b>${esc(p.name)}</b></div>${ic("send", "width:18px;height:18px;color:#0a84ff")}</div>`).join("")}</div>`
+      : `<div class="empty">No friends to send to yet.</div>`);
+  paintIcons(sh);
+  const close = () => { bg.classList.remove("on"); sh.classList.remove("on"); setTimeout(() => { bg.remove(); sh.remove(); }, 380); act("web", { op: "unhide" }); };
+  bg.onclick = close;
+  sh.querySelectorAll("[data-w]").forEach(r => r.onclick = () => { act("share", { who: +r.dataset.w, kind, url, title }); toast("Sent"); close(); });
+  $("#screen").append(bg, sh); act("web", { op: "hide" });   // the web view would cover the sheet
+  requestAnimationFrame(() => { bg.classList.add("on"); sh.classList.add("on"); });
+}
+
+/* ---------------- VibeLine ---------------- */
+let vibeTab = "feed";
+function openVibe() {
+  page(`<div class="nav"><div class="navbar"><div class="back" onclick="closeApp()">${ic("chevron-left")}Home</div><div class="navact"><span onclick="act('refreshfeed');toast('Refreshing...')">${ic("refresh-cw")}</span></div></div>
+    <div class="title" style="font-family:Inter;font-weight:900;background:linear-gradient(90deg,#feda75,#d62976,#4f5bd5);-webkit-background-clip:text;color:transparent">VibeLine</div></div>
+    <div class="tabs"><div class="tab" data-t="feed">Feed</div><div class="tab" data-t="trending">Trending</div><div class="tab" data-t="nearby">Nearby</div></div>
+    <div class="scroll" id="vb"></div>`, el => {
+    el.querySelectorAll(".tab").forEach(t => { t.classList.toggle("on", t.dataset.t === vibeTab); t.onclick = () => { vibeTab = t.dataset.t; pages.at(-1).onRender(el); }; });
+    const vb = $("#vb", el);
+    const people = (S.contacts || []);
+    const stories = `<div class="stories">${people.map(c => `<div class="story"><div class="ring">${avatar(c.name)}</div>${esc(c.name.split(" ")[0])}</div>`).join("")}</div>`;
+    const card = (name, handle, text, comments = []) => { const g = COLORS[hue(text) % 9], g2 = COLORS[(hue(text) >> 4) % 9];
+      return `<div class="post"><div class="ph">${avatar(name)}<div><b>${esc(handle || name)}</b><span>Los Santos</span></div></div>
+      <div class="media" style="background:linear-gradient(135deg,${g},${g2})">${gtaText(text)}</div>
+      <div class="bar">${ic("heart")}${ic("message-circle")}${ic("send")}</div>
+      <div class="cap"><b>${esc(handle || name)}</b>${gtaText(text)}</div>${comments.slice(0, 2).map(c => `<div class="cm">${gtaText(c)}</div>`).join("")}</div>`; };
+    if (vibeTab === "feed") vb.innerHTML = stories + ((S.feed || []).map(p => card(p.name, p.handle, p.post)).join("") || `<div class="empty">Nothing yet. Tap ⟳ to load your friends' posts.</div>`);
+    else if (vibeTab === "trending") vb.innerHTML = (S.trending || []).map(p => card(p.handle, p.handle, p.text, p.comments || [])).join("") || `<div class="empty">Do something wild and people will post about it.</div>`;
+    else vb.innerHTML = (S.nearby || []).length ? `<div class="group">${S.nearby.map(p => `<div class="row">${avatar(p.name)}<div class="tx"><b>${esc(p.name)}</b><span>${gtaText(p.who)} · ${p.dist} m</span></div>
+      <span class="pill" onclick="act('friend',{pid:'${esc(p.pid)}'});toast('Friend request sent')">${ic("user-plus", "width:16px;height:16px")}Add</span></div>`).join("")}</div>` : `<div class="empty">Nobody around has a profile yet.</div>`;
+    paintIcons(el);
+  });
+}
+
+/* ---------------- Spark ---------------- */
+function openSpark() {
+  page(nav("Spark") + `<div class="scroll" id="sp"></div>`, el => {
+    const all = (S.spark || []);
+    const fresh = all.filter(p => !p.swiped && !local.passed.includes(p.name + p.age));
+    const matches = all.filter(p => p.matched);
+    const p = fresh[0];
+    const g = p ? `linear-gradient(160deg,${COLORS[hue(p.name) % 9]},${COLORS[(hue(p.name) >> 5) % 9]})` : "";
+    $("#sp", el).innerHTML = (p ? `<div class="stack"><div class="card" id="cd" style="background:${g}"><div class="big">${esc(p.name[0])}</div><div class="shade"></div>
+      <h2>${esc(p.name)} <span>${p.age}</span></h2><div class="meta">${ic("map-pin", "width:14px;height:14px")} ${p.dist} m away · ${esc(p.persona)}</div><p>${gtaText(p.bio)}</p></div></div>
+      <div class="swipe"><button onclick="sparkNo('${esc(p.name + p.age)}')">${ic("x", "color:#ff453a")}</button><button onclick="sparkYes(${p.i})">${ic("heart", "color:#30d158")}</button></div>`
+      : `<div class="empty">No one new nearby.<br>Try the beach, downtown or Vinewood.</div>`) +
+      (matches.length ? `<div class="section">Matches</div><div class="group">${matches.map(m => `<div class="row" onclick="act('waypoint',{key:'spark'});toast('Navigating to ${esc(m.name)}')">${avatar(m.name)}
+        <div class="tx"><b>${esc(m.name)}, ${m.age}</b><span>Waiting for you · ${m.dist} m</span></div>${ic("navigation", "width:18px;height:18px;color:#0a84ff")}</div>`).join("")}</div>` : "");
+    paintIcons(el);
+  });
+}
+function sparkNo(key) { const c = $("#cd"); if (c) c.classList.add("out-l"); local.passed.push(key); save(); setTimeout(() => pages.at(-1).onRender(pages.at(-1).el), 380); }
+function sparkYes(i) { const c = $("#cd"); if (c) c.classList.add("out-r"); act("spark", { i }); setTimeout(() => pages.at(-1).onRender(pages.at(-1).el), 380); }
+
+/* ---------------- Maps ---------------- */
+function openMaps() {
+  const places = [["food", "Food nearby", "utensils", "#ff9f0a"], ["bar", "Bars", "beer", "#bf5af2"], ["hospital", "Hospital", "hospital", "#ff453a"],
+    ["gym", "Muscle Sands Gym", "dumbbell", "#30d158"], ["bus", "Bus stop (Line 1)", "bus", "#ffd60a"], ["metro", "Metro station", "train-front", "#0a84ff"],
+    ["car", "My car", "car", "#5e5ce6"]];
+  if (S.partner && S.partner.hasHome) places.push(["home", S.partner.name + "'s place", "house", "#ff375f"]);
+  if (S.event) places.push(["party", S.event, "party-popper", "#ff375f"]);
+  page(nav("Maps") + `<div class="scroll"><div class="search">${ic("search", "width:18px;height:18px")}<input placeholder="${esc(S.location || "Search Maps")}" disabled></div>
+    <div class="section">Find</div><div class="group">${places.map(([k, n, i, c]) => `<div class="row" onclick="act('waypoint',{key:'${k}'});toast('Route set: ${esc(n)}')">
+    <div class="ri" style="background:${c}">${ic(i)}</div><div class="tx"><b>${esc(n)}</b></div>${ic("navigation", "width:18px;height:18px;color:#0a84ff")}</div>`).join("")}</div>
+    <div class="group"><div class="row" onclick="act('waypoint',{key:'clear'});toast('Route cleared')"><div class="ri" style="background:#636366">${ic("x")}</div><div class="tx"><b>Clear route</b></div></div></div></div>`);
+}
+
+/* ---------------- Weazel News ---------------- */
+function openNews() {
+  page(nav("Weazel News") + `<div class="scroll" id="nw"><div class="empty">Loading the latest...</div></div>`);
+  fetch(API + "/phone/news").then(r => r.json()).then(items => {
+    const nw = $("#nw"); if (!nw) return;
+    nw.innerHTML = items.length ? items.map(n => `<div class="story-card" onclick="webOpen('${esc(n.url)}')"><div class="img" style="background-image:url('${esc(n.img || "")}')"></div>
+      <div class="t"><b>${esc(n.title)}</b><span>${esc(n.desc).slice(0, 120)}</span></div></div>`).join("") : `<div class="empty">No signal.</div>`;
+  }).catch(() => { const nw = $("#nw"); if (nw) nw.innerHTML = `<div class="empty">No signal.</div>`; });
+}
+
+/* ---------------- Music ---------------- */
+let music = {};
+function openMusic() {
+  page(nav("Music") + `<div class="scroll" id="mu"></div>`, el => {
+    const m = music;
+    $("#mu", el).innerHTML = `<div class="np"><div class="art">${ic("music")}</div><div><b>${esc(m.now || "Not playing")}</b><br><span>Leonida Radio · your library</span></div>
+      <div class="ctl"><span onclick="act('music',{cmd:'prev'})">${ic("skip-back")}</span><span class="play" onclick="act('music',{cmd:'${m.playing ? "pause" : "play"}'})">${ic(m.playing ? "pause" : "play")}</span><span onclick="act('music',{cmd:'next'})">${ic("skip-forward")}</span></div>
+      <div class="ctl"><span onclick="act('music',{cmd:'vol_down'})">${ic("volume-1")}</span><span style="font-size:13px;opacity:.85">Volume ${m.volume ?? ""}%</span><span onclick="act('music',{cmd:'vol_up'})">${ic("volume-2")}</span></div></div>
+      <div class="search">${ic("search", "width:18px;height:18px")}<input id="ms" placeholder="Search any song"></div>
+      ${(m.results || []).length ? `<div class="section">Results</div><div class="group">${m.results.map((r, i) => `<div class="row" onclick="act('music',{cmd:'get',i:${i}});toast('Downloading...')"><div class="ri" style="background:#ff375f">${ic("music")}</div>
+        <div class="tx"><b>${esc(r.title)}</b><span>${esc(r.channel)}</span></div>${ic("arrow-up", "width:16px;height:16px;transform:rotate(180deg)")}</div>`).join("")}</div>` : ""}
+      <div class="section">Library (${(m.library || []).length})</div><div class="group">${(m.library || []).slice(0, 60).map(s => `<div class="row" onclick="act('music',{cmd:'playfile',name:${JSON.stringify(s).replace(/"/g, "&quot;")}})">
+        <div class="ri" style="background:#2c2c2e">${ic("music")}</div><div class="tx"><b>${esc(s)}</b></div></div>`).join("") || '<div class="row"><div class="tx"><span>Search a song to start your library</span></div></div>'}</div>`;
+    const ms = $("#ms", el); ms.addEventListener("keydown", e => { e.stopPropagation(); if (e.key === "Enter" && ms.value.trim()) { act("music", { cmd: "search", q: ms.value.trim() }); toast("Searching..."); } });
+    paintIcons(el);
+  });
+}
+
+/* ---------------- Fleeca ---------------- */
+function openBank() {
+  page(nav("Fleeca") + `<div class="scroll" id="bk"></div>`, el => {
+    $("#bk", el).innerHTML = `<div class="cc"><div style="display:flex;justify-content:space-between"><b style="font-size:20px;letter-spacing:1px">FLEECA</b>${ic("credit-card", "width:30px;height:30px")}</div>
+      <div><div style="font-size:13px;opacity:.85">Balance</div><div class="bal">$${(S.cash || 0).toLocaleString()}</div></div><div class="nm">${esc((S.character || "").toUpperCase())}</div></div>
+      <div class="section">Recent activity</div><div class="group">${(S.ledger || []).slice(0, 25).map(t => `<div class="row"><div class="ri" style="background:${t.d > 0 ? "#30d158" : "#3a3a3c"}">${ic(t.d > 0 ? "arrow-up" : "credit-card")}</div>
+      <div class="tx"><b>${t.d > 0 ? "Deposit" : "Card payment"}</b><span>${esc(t.when)}</span></div><div class="rt" style="color:${t.d > 0 ? "#30d158" : "#fff"}">${t.d > 0 ? "+" : "-"}$${Math.abs(t.d).toLocaleString()}</div></div>`).join("")
+      || '<div class="row"><div class="tx"><span>No activity yet</span></div></div>'}</div>`;
+    paintIcons(el);
+  });
+}
+
+/* ---------------- Car ---------------- */
+function openCar() {
+  page(nav("Car") + `<div class="scroll" id="cr"></div>`, el => {
+    const c = S.car;
+    $("#cr", el).innerHTML = c ? `<div class="car"><div style="font-size:13px;color:#8e8e93">${c.impounded ? "AT THE IMPOUND" : esc(c.where || "")}</div><h2>${esc(c.model)}</h2><span class="plate">${esc(c.plate)}</span>
+      <div class="meters"><div class="meter">Fuel<b>${c.fuel}%</b><div class="bar2"><i style="width:${c.fuel}%;background:${c.fuel < 20 ? "#ff453a" : "#30d158"}"></i></div></div>
+      <div class="meter">Engine<b>${c.engine}%</b><div class="bar2"><i style="width:${c.engine}%;background:${c.engine < 30 ? "#ff453a" : "#0a84ff"}"></i></div></div></div></div>
+      <div class="tiles">${[["lock", "lock", "Lock"], ["engine", "power", "Engine"], ["hazard", "triangle-alert", "Hazards"], ["windows", "app-window", "Windows"],
+        ["trunk", "package", "Trunk"], ["find", "map-pin", "Find"], ["tow", "truck", "Tow"]].map(([o, i, n]) => `<div class="tile" onclick="act('car',{op:'${o}'});toast('${n}')">${ic(i)}${n}</div>`).join("")}</div>`
+      : `<div class="empty">No car yet.<br>Drive one and park it: it becomes yours.</div>`;
+    paintIcons(el);
+  });
+}
+
+/* ---------------- Snacks ---------------- */
+function openSnacks() {
+  page(nav("Snacks") + `<div class="scroll" id="sn"></div>`, el => {
+    const bag = (S.bag || []).filter(b => b.n > 0);
+    $("#sn", el).innerHTML = (bag.length ? `<div class="group">${bag.map(b => `<div class="row" onclick="act('eat',{i:${b.i}})"><div class="ri" style="background:${b.drink ? "#0a84ff" : "#ff9f0a"}">${ic(b.drink ? "cup-soda" : "utensils")}</div>
+      <div class="tx"><b>${esc(b.name)}</b><span>${esc(b.desc)}</span></div><span class="pill">x${b.n}</span></div>`).join("")}</div>` : `<div class="empty">Your bag is empty.</div>`) +
+      `<div class="btn" onclick="act('waypoint',{key:'food'});toast('Route to the nearest food')">Find food nearby</div>`;
+    paintIcons(el);
+  });
+}
+
+/* ---------------- Transit & Cab ---------------- */
+function openTransit() {
+  page(nav("Transit") + `<div class="scroll">
+    <div class="group"><div class="row" onclick="act('waypoint',{key:'bus'});toast('Route to the bus stop')"><div class="ri" style="background:#ffd60a">${ic("bus")}</div><div class="tx"><b>Line 1 · nearest stop</b><span>${esc(S.busStop || "")}</span></div>${ic("navigation", "width:18px;height:18px;color:#0a84ff")}</div>
+    <div class="row" onclick="act('waypoint',{key:'metro'});toast('Route to the metro')"><div class="ri" style="background:#0a84ff">${ic("train-front")}</div><div class="tx"><b>Metro · nearest station</b><span>${esc(S.metro || "")}</span></div>${ic("navigation", "width:18px;height:18px;color:#0a84ff")}</div></div>
+    <div class="section">Line 1 route</div><div class="group">${["Legion Square", "Vinewood Boulevard", "Rockford Hills", "Del Perro", "Vespucci Beach", "Davis", "Strawberry"].map(s =>
+      `<div class="row"><div class="ri" style="background:${s === S.busStop ? "#ffd60a" : "#3a3a3c"}">${ic("bus")}</div><div class="tx"><b>${s}</b></div></div>`).join("")}</div>
+    <div class="btn" onclick="launch('cab')">Need a ride? Downtown Cab Co.</div></div>`);
+}
+function openCab() {
+  page(nav("Downtown Cab Co.") + `<div class="scroll"><div class="car" style="background:linear-gradient(160deg,#3a2f00,#0e0b00)"><div style="font-size:13px;color:#ffd60a">PICKUP</div>
+    <h2>${esc(S.location || "Your location")}</h2><div style="color:#c7c7cc;margin-top:6px">A cab comes to you. Tell the driver where to go, or set a waypoint first.</div></div>
+    <div class="btn" style="background:#ffcc00;color:#000" onclick="act('taxi');toast('Cab requested')">Request a cab</div></div>`);
+}
+
+/* ---------------- Settings ---------------- */
+function openSettings() {
+  page(nav("Settings") + `<div class="scroll" id="st"></div>`, el => {
+    const t = S.toggles || {};
+    const sw = (k, label, icon, color) => `<div class="row" onclick="act('toggle',{key:'${k}'})"><div class="ri" style="background:${color}">${ic(icon)}</div><div class="tx"><b>${label}</b></div>
+      <div style="width:51px;height:31px;border-radius:16px;background:${t[k] ? "#30d158" : "#39393d"};position:relative;transition:.2s"><div style="position:absolute;top:2px;left:${t[k] ? 22 : 2}px;width:27px;height:27px;border-radius:50%;background:#fff;transition:.2s"></div></div></div>`;
+    $("#st", el).innerHTML = `<div class="group"><div class="row">${avatar(S.character || "Me", "width:60px;height:60px;font-size:24px")}<div class="tx"><b style="font-size:20px">${esc(S.character || "")}</b><span>iFruit X · Leonida OS 1.0</span></div></div></div>
+      <div class="group">${sw("texts", "Friends text me", "message-circle", "#30d158")}${sw("invites", "Party invites", "party-popper", "#ff375f")}${sw("buses", "Buses & metro", "bus", "#ffcc00")}</div>
+      <div class="section">Wallpaper</div><div class="group" style="display:flex;gap:10px;padding:12px">${[0, 1, 2].map(w => `<div onclick="setWall(${w})" class="wall-${w}" style="flex:1;height:110px;border-radius:12px;cursor:pointer;outline:${local.wall === w ? "3px solid #0a84ff" : "none"}"></div>`).join("")}</div>`;
+    paintIcons(el);
+  });
+}
+function setWall(w) { local.wall = w; save(); $("#wall").className = "wall-" + w; pages.at(-1).onRender(pages.at(-1).el); }
+
+/* ---------------- live updates ---------------- */
+function banner(from, text) {
+  const isl = $("#island");
+  isl.querySelector(".ia").outerHTML = avatar(from, "width:42px;height:42px;font-size:17px").replace('class="avatar"', 'class="ia"');
+  isl.querySelector(".it b").textContent = from;
+  isl.querySelector(".it span").textContent = String(text).replace(/~[a-zA-Z]~/g, "");
+  isl.classList.add("expand"); clearTimeout(isl._t); isl._t = setTimeout(() => isl.classList.remove("expand"), 3600);
+}
+async function poll() {
+  try {
+    const r = await fetch(API + "/phone/state", { cache: "no-store" });
+    const s = await r.json();
+    if (s && s.time) {
+      const fresh = (s.inbox || []).length && seenMsgs && (s.inbox[0].n || 0) > seenMsgs;
+      if (fresh) banner(s.inbox[0].from, s.inbox[0].text);
+      seenMsgs = (s.inbox && s.inbox[0] && s.inbox[0].n) || seenMsgs || 1;
+      S = s;
+      $("#clock").textContent = S.time;
+      if (!win) renderHome();
+      if (!$("#lock").classList.contains("gone")) renderLock();
+      refreshTop();
+    }
+  } catch (e) {}
+  try { const m = await (await fetch(API + "/music", { cache: "no-store" })).json(); const changed = JSON.stringify(m) !== JSON.stringify(music); music = m;
+    if (changed && win && win.dataset.app === "music") refreshTop(); } catch (e) {}
+}
+
+/* ---------------- start ---------------- */
+function unlock() { setTimeout(() => $("#lock").classList.add("gone"), 650); }
+document.addEventListener("keydown", e => {
+  if (e.target.tagName === "INPUT") return;
+  if (e.key === "Escape" || e.key === "k" || e.key === "K") { post("/phone_action", { a: "close" }); }
+  if (e.key === "Backspace") { if (win) popPage(); }
+});
+$("#homebar").onclick = () => { if (win) closeApp(); else post("/phone_action", { a: "close" }); };
+window.phoneShown = () => { $("#lock").classList.remove("gone"); closeApp(true); renderLock(); unlock(); };
+$("#wall").className = "wall-" + (local.wall || 0);
+paintIcons();
+renderHome(); renderLock(); unlock();
+poll(); setInterval(poll, 1000);
+</script>
+</body>
+</html>
